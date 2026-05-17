@@ -40,3 +40,7 @@
 .no-margin-bottom {
 	margin-bottom: 0;
 }
+
+.margin-bottom {
+	margin-bottom: var(--spacing);
+}

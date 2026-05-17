@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport"
+		content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+	<%- include("../../partials/_stylesheets.ejs") -%>
+	<title>IM800 | ImpendingMoon</title>
+</head>
+
+<body>
+	<%- include("../../partials/_header.ejs", {currentPage: "projects" }) -%>
+	<main>
+		<section class="box">
+			<h1>IM800</h1>
+			<p>
+				The IM800 is a homebrew instruction set architecture heavily inspired by the Zilog Z80.
+			</p>
+
+			<h2>Overview</h2>
+			<p>
+				This architecture is a 16/32-bit CISC ISA designed to be similar in power to the Intel 8086 or Motorola
+				68000, but with the Z80's programming model. It has a 16-bit word size, but uses register pairs for
+				32-bit addressing and math.
+			</p>
+			<p>
+				One major design goal was for this to be feasible to implement using 1980-era manufacturing technology,
+				and I don't really know how to measure that outside of vibes. I think I hit my target, but it's hard to
+				say. Maybe one day I'll get good at designing hardware. Probably not.
+			</p>
+			<p>
+				This project was originally named the IM8000, but I changed it because I like IM800 better.
+			</p>
+
+			<h2>Project Notes</h2>
+			<p>
+				I started working on this project after working with the Z80 as part of the Ceres80 project for a couple
+				of years. I wanted to see what a more powerful version of the Z80 would be like, and started
+				brainstorming. I'm not a computer engineer or even that good at programming, but I've only sometimes let
+				that stop me before.
+			</p>
+			<p>
+				My first designs were close to the 65816, where I just added flags to toggle extended operands and
+				extended addressing. This did not work very well, since register pairs had to have weird behavior
+				to work with standard operands and extended addressing, or vice/versa. This never made it anywhere.
+			</p>
+			<p>
+				Designs after that were closer to the one I eventually settled on. I experimented with having more
+				addressing modes, like post-increment/pre-decrement. I tried out prefixes to have things like indexed
+				addressing with a register displacement. I think I settled on a nice balance between simplicity and
+				usability.
+			</p>
+
+			<h2>Documentation</h2>
+			<p>
+				This documentation was written in about a month, copying from my old design notes and making some
+				changes along the way. It should be complete and technically error-free, but it might not be. It
+				certainly isn't free of grammatical errors, but I haven't gotten around to fixing all of them yet.
+				If I ever make future revisions, they will be posted here.
+			</p>
+			<p>
+				This document is licensed under Creative Commons Attribution-ShareAlike 4.0 International. To view a
+				copy of this license, visit
+				<a href="https://creativecommons.org/licenses/by-sa/4.0/">
+					https://creativecommons.org/licenses/by-sa/4.0/
+				</a>.
+			</p>
+
+
+			<p class="no-margin-bottom">
+				The current reference document for the IM800 can be found here:
+			</p>
+			<ul class="margin-bottom">
+				<li>
+					<a href="/files/im800/im800_isa_trm_v1.pdf" target="_blank">
+						IM800_ISA_TRM_v1.pdf
+					</a>
+
+				</li>
+				<li>
+					<a href="/files/im800/im800_isa_trm_v1.odt" target="_blank">
+						IM800_ISA_TRM_v1.odt
+					</a>
+
+				</li>
+			</ul>
+
+			<p class="no-margin-bottom">
+				Previous versions of documentation can be found here:
+			</p>
+
+			<ul>
+				<li>
+					<small>
+						<a href="/files/im8000/im8000_technical_reference_manual_v06.pdf" target="_blank">
+							IM8000_Technical_Reference<wbr>_Manual_v06.pdf
+						</a>
+					</small>
+				</li>
+				<li>
+					<small>
+						<a href="/files/im8000/im8000_technical_reference_manual_v05.pdf" target="_blank">
+							IM8000_Technical_Reference<wbr>_Manual_v05.pdf
+						</a>
+					</small>
+				</li>
+				<li>
+					<small>
+						<a href="/files/im8000/im8000_technical_reference_manual_v03.pdf" target="_blank">
+							IM8000_Technical_Reference<wbr>_Manual_v03.pdf
+						</a>
+					</small>
+				</li>
+			</ul>
+		</section>
+	</main>
+	<%- include("../../partials/_aside.ejs") -%>
+	<%- include("../../partials/_footer.ejs") -%>
+</body>
