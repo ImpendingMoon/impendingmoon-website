@@ -1,16 +1,16 @@
-#page > header {
+header {
 	grid-area: header;
 }
 
-#page > aside {
+aside {
 	grid-area: aside;
 }
 
-#page > main {
+main {
 	grid-area: main;
 }
 
-#page > footer {
+footer {
 	grid-area: footer;
 	background-color: var(--background-color);
 	border-image: var(--border-image);
@@ -18,6 +18,6 @@
 	margin-bottom: var(--spacing);
 }
 
-#page > footer > * {
+footer > * {
 	margin: 0;
 }

@@ -10,56 +10,61 @@
 	<title>Home | ImpendingMoon</title>
 </head>
 
-<body>
-	<div id="page" class="no-aside">
+<body class="no-aside">
+	<%- include("partials/_header.ejs", {currentPage: "home"}) -%>
 
-		<%- include("partials/_header.ejs", {currentPage: "home"}) -%>
+	<main>
+		<section class="box">
+			<h2>Home</h2>
+			<p>
+				Hi Hello! I'm the ImpendingMoon, and this is my website :)
+				<br>
+				Last updated: <span id="lastUpdated"><%= new Date().toLocaleDateString() %></span>
+			</p>
+		</section>
 
-		<main>
-			<section class="box">
-				<h2>Home</h2>
-				<p>
-					Hi Hello! I'm the ImpendingMoon, and this is my website :)
-					<br>
-					Last updated: <span id="lastUpdated"><%= new Date().toLocaleDateString() %></span>
-				</p>
-			</section>
-
-			<section class="box">
-				<h2>Where do you want to go today?</h2>
-				<div class="two-column">
-					<ul>
-						<li><a href="/projects">Check out my projects</a></li>
-						<li><a href="/computers">Read about my computers</a></li>
-					</ul>
-					<ul>
-						<li><a href="https://www.twitch.tv/impendingmoon">Watch me on Twitch</a></li>
-						<li><a href="https://bsky.app/profile/impendingmoon.bsky.social">Find me on Bluesky</a></li>
-					</ul>
-				</div>
-			</section>
-
-			<section class="box">
-				<h2>Recent Updates</h2>
-				<ul id="recentUpdates">
-					<li>2026-3-18:
-						<ul>
-							<li>Link to the IM8000 emulator and assembler</li>
-						</ul>
-					</li>
-					<li>2026-2-14:
-						<ul>
-							<li>Updated the IM8000 page</li>
-							<li>Tweaked CSS</li>
-						</ul>
-					</li>
+		<section class="box">
+			<h2>Where do you want to go today?</h2>
+			<div class="two-column">
+				<ul>
+					<li><a href="/projects">Check out my projects</a></li>
+					<li><a href="/computers">Read about my computers</a></li>
 				</ul>
-			</section>
-		</main>
+				<ul>
+					<li><a href="https://www.twitch.tv/impendingmoon">Watch me on Twitch</a></li>
+					<li><a href="https://bsky.app/profile/impendingmoon.bsky.social">Find me on Bluesky</a></li>
+				</ul>
+			</div>
+		</section>
 
-		<%- include("partials/_footer.ejs") -%>
-	</div>
+		<section class="box">
+			<h2>Recent Updates</h2>
+			<ul id="recentUpdates">
+				<li>
+					2026-05-18
+					<ul>
+						<li>Simplify page layout. Style the body element instead of using a separate "page" div</li>
+						<li>Update the OS on computers</li>
+					</ul>
+				</li>
+				<li>
+					2026-3-18:
+					<ul>
+						<li>Link to the IM8000 emulator and assembler</li>
+					</ul>
+				</li>
+				<li>
+					2026-2-14:
+					<ul>
+						<li>Updated the IM8000 page</li>
+						<li>Tweaked CSS</li>
+					</ul>
+				</li>
+			</ul>
+		</section>
+	</main>
 
+	<%- include("partials/_footer.ejs") -%>
 </body>
 
 </html>

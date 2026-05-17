@@ -11,31 +11,29 @@
 </head>
 
 <body>
-	<div id="page">
-		<%- include("../partials/_header.ejs", {currentPage: "projects"}) -%>
-		<main>
-			<div class="box">
-				<section>
-					<h1>Current Projects</h1>
-					<p>All the cool-ish stuff I'm working on.</p>
-				</section>
+	<%- include("../partials/_header.ejs", {currentPage: "projects"}) -%>
+	<main>
+		<div class="box">
+			<section>
+				<h1>Current Projects</h1>
+				<p>All the cool-ish stuff I'm working on.</p>
+			</section>
 
-				<section>
-					<h2><a href="/projects/ceres80">Ceres80</a></h2>
-					<p>An 8-bit homebrew computer using the Z80. Currently on hiatus.</p>
-				</section>
+			<section>
+				<h2><a href="/projects/ceres80">Ceres80</a></h2>
+				<p>An 8-bit homebrew computer using the Z80. Currently on hiatus.</p>
+			</section>
 
-				<section>
-					<h2><a href="/projects/im8000">IM8000</a></h2>
-					<p>
-						A homebrew instruction set architecture heavily inspired by the Zilog Z80.
-					</p>
-				</section>
-			</div>
-		</main>
-		<%- include("../partials/_aside.ejs") -%>
-		<%- include("../partials/_footer.ejs") -%>
-	</div>
+			<section>
+				<h2><a href="/projects/im8000">IM8000</a></h2>
+				<p>
+					A homebrew instruction set architecture heavily inspired by the Zilog Z80.
+				</p>
+			</section>
+		</div>
+	</main>
+	<%- include("../partials/_aside.ejs") -%>
+	<%- include("../partials/_footer.ejs") -%>
 </body>
 
 </html>
