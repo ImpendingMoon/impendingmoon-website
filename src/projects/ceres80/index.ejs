@@ -19,7 +19,7 @@
 				<img class="img-medium border float-left" src="/images/ceres80/ceres80.webp"
 					alt="A photo of the Ceres80 computer" loading="lazy">
 				<p>
-					The Ceres80 is an 8-bit computer inspired by
+					The Ceres80 was my first homebrew computer, inspired by
 					<a href="https://youtube.com/playlist?list=PLowKtXNTBypFbtuVMUVXNR0z1mu7dp7eH" target="_blank">Ben
 						Eater's 6502 computer.</a>
 				</p>
@@ -27,14 +27,16 @@
 					It's built around the Z80 microprocessor, with a console-like design.
 				</p>
 				<p>
-					I have not created schematics or very good documentation for the system, because I don't expect
-					anyone to actually build it, especially since the Z80 line of components was discontinued in
-					June
-					2024 <em>(womp womp)</em>.
+					I have not created schematics or very good documentation for the system, since I never finished it
+					(also the Z80 line was discontinued in June 2024) <em>(womp womp)</em>.
 				</p>
 				<p>
-					This project is currently on haitus. I started redoing the design and breadboard, but haven't gotten
-					around to finishing the new wiring.
+					This computer was disassembled and the parts reused to make another computer.
+				</p>
+				<p>
+					Overall, this was a very educational project. My first exposure to computer architecture and
+					electronics. It inspired me to design the IM800 ISA, since I really liked programming the Z80.
+					Maybe one of these days I'll actually finish a computer <em>(it will never happen)</em>.
 				</p>
 			</section>
 
@@ -45,66 +47,41 @@
 					<li>
 						Memory:
 						<ul>
-							<li>32 KiB Firmware ROM</li>
+							<li>32 KiB ROM</li>
 							<li>32 KiB RAM</li>
 						</ul>
 					</li>
 					<li>Display: 128x64 Monochrome LCD</li>
-					<li>Input: NES-Style 8-Button Controls</li>
-					<li>Storage: SD Card Interface</li>
-					<li>Timing: 100 Hz Interrupt Timer</li>
-					<li>Motherboard: 3 BB830 Breadboards</li>
+					<li>Input: 8 Buttons</li>
+					<li>Storage: SD Card</li>
+					<li>Timing: Z80 CTC</li>
+					<li>"Motherboard": 3 BB830 Breadboards</li>
 				</ul>
-			</section>
-
-			<section>
-				<h2>Future Plans</h2>
-				<ol>
-					<li>Create schematics for the computer</li>
-					<li>
-						Finish writing the emulator
-						<ul>
-							<li>Probably move it off of WinForms to something cross-platform</li>
-						</ul>
-					</li>
-					<li>
-						Finish writing the operating system
-						<ul>
-							<li>Still debating whether to write it in C or assembly</li>
-							<li>On one hand, C code generation on the Z80 isn't great</li>
-							<li>On the other hand, I suck at programming in assembly</li>
-						</ul>
-					</li>
-					<li>Write some user applications</li>
-				</ol>
-			</section>
-
-			<section>
-				<h2>Repositories</h2>
-				<p>
-					Documentation, code, and eventually schematics can be found at:
-					<a href="https://github.com/ImpendingMoon/Ceres80"
-						target="_blank">https://github.com/ImpendingMoon/Ceres80</a>
-					<br>
-					Ceres80Emu can be found at:
-					<a href="https://github.com/ImpendingMoon/Ceres80Emu"
-						target="_blank">https://github.com/ImpendingMoon/Ceres80Emu</a>
-				</p>
 			</section>
 		</div>
 		<div class="box">
 			<section>
 				<h2>The Display</h2>
 				<p>
-					The display has been a relative nightmare to work with. Mostly to do with the pixel format and
-					inconsistent behavior.
+					The way I wired this display probably wasn't ideal, since I was running it directly off the CPU's
+					I/O bus. It had some issues, but I should be glad it ran at these speeds at all.
+				</p>
+				<p>
+					My first attempt at writing a graphics driver kept a framebuffer in RAM in a standard coordinate
+					space, then rotated it out to the display. This was very slow, but did work.
+				</p>
+				<p>
+					My second stored bitmap images in the LCD's pixel format, and drew them directly to the screen. A
+					bit more work to program, but it actually ran at a decent speed.
 				</p>
 				<ul>
-					<li>The display is split into two halves horizontally, each individually addressed</li>
-					<li>Each half has the Y-axis going left-to-right, and the X-axis going top-to-bottom</li>
-					<li>Pixels are packed in columns, and the least significant bit is the topmost pixel</li>
-					<li>There is no orientation in which this is a standard coordinate space</li>
-					<li>The Y and Z registers sometimes just change ¯\_(ツ)_/¯</li>
+					<li>The display is split into two halves horizontally, each individually addressed.</li>
+					<li>Each half has the Y-axis going left-to-right, and the X-axis going top-to-bottom.</li>
+					<li>Pixels are packed in columns, and the least significant bit is the topmost pixel.</li>
+					<li>
+						The Y and Z registers sometimes just change. They probably don't if you run it at the rated
+						speeds, but I could make it work by clearing them before drawing each row.
+					</li>
 				</ul>
 				<figure>
 					<img class="img-medium" src="/images/ceres80/ceres80-testwonky.webp"

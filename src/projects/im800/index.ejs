@@ -16,7 +16,7 @@
 		<section class="box">
 			<h1>IM800</h1>
 			<p>
-				The IM800 is a homebrew instruction set architecture heavily inspired by the Zilog Z80.
+				The IM800 is a fantasy instruction set architecture heavily inspired by the Zilog Z80.
 			</p>
 
 			<h2>Overview</h2>
@@ -27,8 +27,11 @@
 			</p>
 			<p>
 				One major design goal was for this to be feasible to implement using 1980-era manufacturing technology,
-				and I don't really know how to measure that outside of vibes. I think I hit my target, but it's hard to
-				say. Maybe one day I'll get good at designing hardware. Probably not.
+				and I have absolutely zero way to validate this with my current skill set. Until somebody does it,
+				assume it's more of a vibe than a real design constraint.
+			</p>
+			<p>
+				It's fun to program, though. Arguably a more important feature for a fantasy architecture.
 			</p>
 			<p>
 				This project was originally named the IM8000, but I changed it because I like IM800 better.
@@ -36,15 +39,14 @@
 
 			<h2>Project Notes</h2>
 			<p>
-				I started working on this project after working with the Z80 as part of the Ceres80 project for a couple
-				of years. I wanted to see what a more powerful version of the Z80 would be like, and started
-				brainstorming. I'm not a computer engineer or even that good at programming, but I've only sometimes let
-				that stop me before.
+				I started working on this project after working with the Z80 as part of the Ceres80 project.
+				I wanted to see what a more powerful version of the Z80 would be like, and started brainstorming.
+				I'm not a computer engineer, but I've only sometimes let that stop me before.
 			</p>
 			<p>
 				My first designs were close to the 65816, where I just added flags to toggle extended operands and
 				extended addressing. This did not work very well, since register pairs had to have weird behavior
-				to work with standard operands and extended addressing, or vice/versa. This never made it anywhere.
+				to work with standard operands and extended addressing, or vice versa. This never made it anywhere.
 			</p>
 			<p>
 				Designs after that were closer to the one I eventually settled on. I experimented with having more
@@ -52,13 +54,54 @@
 				addressing with a register displacement. I think I settled on a nice balance between simplicity and
 				usability.
 			</p>
+			<p>
+				I think the current design is a nice balance between encoding density and orthogonality. Most
+				instructions use a 16-bit instruction word, with a couple 8-bit instructions for acceleration and
+				alignment, although instructions can use more bytes for immediate values and displacements. I did my
+				best to make decoding as structured as possible, and there are no prefix bytes.
+			</p>
+
+			<h2>Tools</h2>
+			<p>
+				I developed a few tools to develop and run programs for the IM800 ISA. They're written in C#, just
+				because that's the language I use the most.
+			</p>
+
+			<h3>IM800Asm</h3>
+			<p>
+				This assembler takes in one source file and outputs one program file. It also supports outputting
+				symbol files, listing files, and debug files that can be used with IM800Emu.
+				<br>
+				<a href="https://github.com/ImpendingMoon/IM800Asm" target="_blank" rel="noopener noreferrer">
+					IM800Asm on GitHub
+				</a>
+			</p>
+
+			<h3>IM800Emu</h3>
+			<p>
+				This emulator implements the IM800 in a machine similar to an IBM PC. It's set up to eventually support
+				different machine profiles, but if you want another machine you'll have to edit the source code at the
+				moment.
+				<br>
+				<a href="https://github.com/ImpendingMoon/IM800Emu" target="_blank" rel="noopener noreferrer">
+					IM800Emu on GitHub
+				</a>
+			</p>
+
+			<h3>IM800 Software</h3>
+			<p>
+				These are projects written in IM800 assembly to run on IM800Emu. This can be used as a reference until
+				I decide to write proper documentation for the assembler.
+				<br>
+				<a href="https://github.com/ImpendingMoon/IM800" target="_blank" rel="noopener noreferrer">
+					IM800 on GitHub
+				</a>
+			</p>
 
 			<h2>Documentation</h2>
 			<p>
 				This documentation was written in about a month, copying from my old design notes and making some
-				changes along the way. It should be complete and technically error-free, but it might not be. It
-				certainly isn't free of grammatical errors, but I haven't gotten around to fixing all of them yet.
-				If I ever make future revisions, they will be posted here.
+				changes along the way. It likely has some issues,
 			</p>
 			<p>
 				This document is licensed under Creative Commons Attribution-ShareAlike 4.0 International. To view a
@@ -67,8 +110,6 @@
 					https://creativecommons.org/licenses/by-sa/4.0/
 				</a>.
 			</p>
-
-
 			<p class="no-margin-bottom">
 				The current reference document for the IM800 can be found here:
 			</p>
